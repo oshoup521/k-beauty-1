@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-salon-white text-salon-charcoal font-sans;
+    overflow-x: hidden;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  
+  .breathing-text {
+    transition: text-shadow 0.45s ease, transform 0.45s ease;
+  }
+
+  /* On hover: layered shadow extrudes the text forward like a 3D relief */
+  .breathing-text:hover {
+    transform: translateY(-3px) scale(1.015);
+    text-shadow:
+      0 1px 0  rgba(212, 175, 55, 0.9),
+      0 2px 0  rgba(212, 175, 55, 0.75),
+      0 3px 0  rgba(180, 145, 30, 0.6),
+      0 4px 0  rgba(150, 115, 10, 0.45),
+      0 5px 0  rgba(100,  75,  5, 0.3),
+      0 6px 8px rgba(0, 0, 0, 0.35),
+      0 12px 20px rgba(0, 0, 0, 0.2);
+  }
+}
